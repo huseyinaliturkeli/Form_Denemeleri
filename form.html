@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width", ;>
+        <title>Document</title>
+
+        <script>
+            function MerhabaDe(){
+               var kutu= document.getElementById("ad");
+
+                
+                alert("Hatalı Giriş "+kutu.value);
+            }
+        function gondereyimMi(){
+           var cevap= confirm("Formu Göndermek İster Misin?");
+                if(cevap==true){alert("Gönderdim gitti");}
+                else{alert("Kandırdım Ki Yine de Göndereceğim");}
+                
+                return cevap;
+
+
+            }
+        
+
+
+        </script>
+<style>
+.f1{border:3px solid #abcdef;
+    font: 12px bold;
+    background-color: aliceblue;
+    width: auto;
+    margin: 20px;
+    padding: 15px;
+    border-radius: 15px;
+
+
+}
+
+</style>
+<style>
+
+   .f1 input{border:3px solid rgb(240, 136, 0); <!-- içindeki inputa erişmek için f1 classı verdiğimiz şeyi yazmamız yeterli-->
+    font: 12px bold;
+    background-color: aliceblue;
+    width: auto;
+    margin: 20px;
+    padding: 15px;
+    border-radius: 15px;
+transition: all 0.6s; }
+
+ .f1 input:active{
+
+    background-color: rgb(red, green, blue);
+ }
+
+ .f1 input:focus{font: 15px arial;
+ font-weight: bold;
+
+ 
+ }
+</style>
+
+
+
+
+</head>
+
+<body>
+    <form onsubmit="return gondereyimMi()" name="giris" action="verial.php" method="POST"> <!---- yerine "get" yazarsan urlde bilgi gösterilir.--><!--Novalidate komutu ile reseti kesiyor.(sanırım) form komutunun içine yazılmalı. -->
+
+
+        <fieldset class="f1">
+            <legend>Kisisel Bilgiler</legend>
+           <label for="ad"> 
+             İsim :   </label> <input id="ad" type="text" Value="İsminizi Giriniz" name="adiniz" autocomplete="off" pattern=[A-Z-a-z]{2,} ><!---- otocomplete off yazıldığında eski isimler görünmüyor---> <br><br>
+            
+        
+
+            Soyisminiz : <input type="text" placeholder="Soyisminizi Giriniz" name="Soyisminiz" autocomplete="on" autofocus> <br><br>
+
+
+
+            TC Kimlik Numarası : <input type="number" name="tc" maxlength="11" placeholder="11111111111" pattern="[0-9] {11}"><!--maxlength komutu numberde çalışmıyor text'te çalışıyor.--><br><br>
+
+
+            Telefon Numarası: <input type= "text" name="TelNo" placeholder="(+90) 555 55 55" value="(+90)" pattern="\d\ (\d\d\d\) \d\d\d \d\d \d\d" title="Tel No: 0(555) 555 55 55 Şeklinde olmalı"><br><br> 
+
+        </fieldset>
+            Kullanıcı Şifreniz: <input type="password" name="sifre" placeholder="*********">
+         <br><br>
+           <fieldset>   <legend>Özellikler</legend> <!--Disabled eklendiği zaman altındaki her şeyi disabled yapar fieldset ile--> 
+            Cinsini Seç :
+            <input type="radio" name="cins" value="0" id="atk"> <label for="atk">Atak Helikopteri </label>
+            <input type="radio" name="cins" value="1" id="jet"> <label for="jet"> Saldırı Jeti </label>
+            <input type="radio" name="cins" value="2" id="ht"> <label for="ht"> Ağır Tank </label> 
+            <input type="radio" name="cins" value="3" id="mt"> <label for="mt"> Orta Zırhlı Tank </label>
+            <br><br>
+            Hobileriniz Nedir?
+            <br>
+            <input type="checkbox" name="hb[]" value="Anti-Hava Araçlarını Yok Etmek" id="AAG"> <label for="AAG"> Anti-Hava Unsuru Olmak </label>
+            <input type="checkbox" name="hb[]" value="Düşmanı tespit etmek" id="Dte"> <label for="Dte"> Tespit Çalışması </label> 
+            <input type="checkbox" name="hb[]" value="Aktif Çatışmada Bulunmak" id="act"><label for="act">  Çatışma Fedaisi </label>
+            <input type="checkbox" name="hb[]" value="Pusu Kurmak" id="pk"><label for="pk"> Pusu Kuran Hayatsız Eleman </label>
+
+
+            <input type="button" onclick=" MerhabaDe();" value="Gönder"> <br> <br>  
+            <input type="submit" value="gönder!"> <br> <br>
+            <input type="reset" value="Temizle"> <br> <br>
+            Resim Yükle :
+            <input type="file" name="dosya">
+            <br> <br>
+            Rengin Nedir?
+            <input type="color" name="rnk" value="#FF0000">
+            <br> <br>
+            Hangi Yıl imâl edildin?
+            <input type="date" name="date" value="14.10.2003" min="1940-01-1"> <br> <br>
+            İmal tarihini Saatle Birlikte giriniz:
+             <input type="datetime-local" name="tds" min="2024-09-24"> 
+             <br> <br>
+             İmâl saatini gir.
+             <input type="time">
+             <br> <br>
+            </fieldset>
+             Hafta : <input type="week">
+             <br> <br>
+             Ay : <input type="month">
+            <br> <br>
+            E-mail : <input type="email" name="mail">
+            <br> <br>
+            Burada bir şey yok <input type="hidden">
+            <br> <br>
+            Web sitesi : 
+            <input type="url" name="site"> 
+            <br> <br>
+            Birim Numaranızı giriniz:
+            <input type="number" name="numero" step="3" min="0" max="100" >
+            <br> <br>
+            <input type="range" min="0" max="100" step="0.1" value="10" name="ses" oninput="sonuc.value = ses.value" >
+            <output name="sonuc"></output>
+            <br> <br>
+            Modeliniz Nedir?
+            <input type="text" name="mdl">
+             <datalist>
+                <option value="F-16">
+                <option value="F-22 Raptor">
+                <option value="F-22">
+                <option value="F-35">
+                <option value="F-4 Phantom">
+                <option value="Tiger 1">
+                <option value="Tiger 2">
+                <option value="E-100">
+                <option value="E50M">
+                <option value="Panther">
+                <option value="Cobra">
+                <option value="Apachi">
+                <option value="A-129">
+                <option value="F-16">
+            </datalist>
+            <br><br>
+            Modeliniz Nedir?
+            <select name="mod"> <!--Multiple eklenirse çoklu seçilir-->
+                <option value="F-16">F-16</option>
+                <option value="F-22 Raptor">F-22 Raptor</option>
+                <option value="F-22">F-22</option>
+                <option value="F-35">F-35</option> <!--Disabled yazılırsa seçtirmiyor-->
+                <option value="F-4 Phantom">F-4 Phantom</option>
+                <option value="Tiger 1">Tiger 1</option>
+                <option value="Tiger 2">Tiger 2</option>
+                <option value="E-100">E-100</option>
+                <option value="E50M">E50M</option>
+                <option value="Panther">Panther</option>
+                <option value="Cobra">Cobra</option>
+                <option value="Apachi">Apachi</option>
+                <option value="A-129">A-129</option>
+                <option value="F-16">F-16</option>
+             </select>
+             İsteğiniz? (Diğer Herkes tarafından görülecektir) <textarea name="txt"></textarea>
+             <br> <br> 
+            
+
+
+
+
+
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>
